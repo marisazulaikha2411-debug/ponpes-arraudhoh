@@ -117,22 +117,22 @@ document.getElementById('year').textContent=new Date().getFullYear();
     function renderAkhlaq() {
         const photos = [
             {
-                src: "img/roha-1.jpg",
+                src: "img/ulama.jpeg",
                 alt: "Dokumentasi roha bersama para ulama",
                 caption: "Roha bersama para ulama"
             },
             {
-                src: "img/ulama-1.jpg",
+                src: "img/ustad.jpeg",
                 alt: "Dokumentasi kebersamaan dengan ulama",
-                caption: "Kebersamaan dengan para ulama"
+                caption: "Rohah bersama ustadz"
             },
             {
-                src: "img/abuya.jpg",
+                src: "img/rohahabuya.jpeg",
                 alt: "Dokumentasi bersama Abuya",
                 caption: "Bersama Abuya"
             },
             {
-                src: "img/ummah.jpg",
+                src: "img/ummahabuya.jpeg",
                 alt: "Dokumentasi bersama Ummah",
                 caption: "Bersama Ummah"
             }
@@ -163,68 +163,83 @@ document.getElementById('year').textContent=new Date().getFullYear();
         `;
     }
 
-    function renderSantri() {
-        const activities = [
-            {
-                icon: "fa-mosque",
-                name: "Shalat dan Wirid Berjamaah",
-                description: "Membiasakan ibadah berjamaah dan wirid."
-            },
-            {
-                icon: "fa-book-quran",
-                name: "Tahsin dan Tahfidz",
-                description: "Memperbaiki bacaan dan menghafal Al-Qur'an."
-            },
-            {
-                icon: "fa-book-open",
-                name: "Kajian Kitab",
-                description: "Mempelajari ilmu agama melalui kajian kitab."
-            },
-            {
-                icon: "fa-drum",
-                name: "Hadroh",
-                description: "Kegiatan ekstrakurikuler seni hadroh."
-            },
-            {
-                icon: "fa-bullseye",
-                name: "Memanah",
-                description: "Kegiatan ekstrakurikuler memanah."
-            },
-            {
-                icon: "fa-horse",
-                name: "Berkuda",
-                description: "Kegiatan ekstrakurikuler berkuda."
-            },
-            {
-                icon: "fa-microphone",
-                name: "Public Speaking",
-                description: "Melatih keberanian dan kemampuan berbicara."
-            }
-        ];
 
-        return `
-            <div class="curriculum-intro">
-                <h3>Kegiatan Santri</h3>
-                <p>
-                    Beragam kegiatan untuk mendukung ibadah,
-                    pembelajaran, kebersamaan, dan pengembangan
-                    kemampuan santri.
-                </p>
-            </div>
+function renderSantri() {
+  const activities = [
+    {
+      image: "img/wirid.jpeg",
+      name: "Shalat dan Wirid Berjamaah",
+      description: "Membiasakan ibadah berjamaah dan wirid.",
+    },
+    {
+      image: "img/belajar2.jpeg",
+      name: "Tahsin dan Tahfidz",
+      description: "Memperbaiki bacaan dan menghafal Al-Qur'an.",
+    },
+    {
+      image: "img/kajian.jpg",
+      name: "Kajian Kitab",
+      description: "Mempelajari ilmu agama melalui kajian kitab.",
+    },
+    {
+      image: "img/hadroh.jpg",
+      name: "Hadroh",
+      description: "Kegiatan ekstrakurikuler seni hadroh.",
+    },
+    {
+      image: "img/manah.jpeg",
+      name: "Memanah",
+      description: "Kegiatan ekstrakurikuler memanah.",
+    },
+    {
+      image: "img/berkuda.jpg",
+      name: "Berkuda",
+      description: "Kegiatan ekstrakurikuler berkuda.",
+    },
+    {
+      image: "img/public-speaking.jpg",
+      name: "Public Speaking",
+      description: "Melatih keberanian dan kemampuan berbicara.",
+    },
+  ];
 
-            <div class="santri-activity-list">
-                ${activities.map(activity => `
-                    <article class="santri-activity-item">
-                        <i class="fa-solid ${activity.icon}"></i>
-                        <div>
-                            <h4>${escapeHTML(activity.name)}</h4>
-                            <p>${escapeHTML(activity.description)}</p>
-                        </div>
-                    </article>
-                `).join("")}
-            </div>
-        `;
-    }
+  return `
+        <div class="curriculum-intro">
+            <h3>Kegiatan Santri</h3>
+            <p>
+                Beragam kegiatan untuk mendukung ibadah,
+                pembelajaran, kebersamaan, dan pengembangan
+                kemampuan santri.
+            </p>
+        </div>
+
+        <div class="santri-activity-gallery">
+            ${activities
+              .map(
+                (activity) => `
+                <article class="santri-photo-card">
+                    <div class="santri-photo">
+                        <img
+                            src="${activity.image}"
+                            alt="${escapeHTML(activity.name)}"
+                            loading="lazy"
+                            data-zoomable
+                        >
+                    </div>
+
+                    <div class="santri-photo-info">
+                        <span>KEGIATAN SANTRI</span>
+                        <h4>${escapeHTML(activity.name)}</h4>
+                        <p>${escapeHTML(activity.description)}</p>
+                    </div>
+                </article>
+            `,
+              )
+              .join("")}
+        </div>
+    `;
+}
+
 
     const programDetails = {
         islam: {
