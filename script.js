@@ -50,6 +50,90 @@ if ("IntersectionObserver" in window) {
 } else {
   revealItems.forEach((el) => el.classList.add("visible"));
 }
+
+const maskHeadings = [...document.querySelectorAll(".mask-heading")];
+const prefersReducedMotion =
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function prepareMaskWords(heading) {
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+
+  while (walker.nextNode()) {
+    if (walker.currentNode.nodeValue.trim()) {
+      textNodes.push(walker.currentNode);
+    }
+  }
+
+  textNodes.forEach((textNode) => {
+    const fragment = document.createDocumentFragment();
+    const tokens = textNode.nodeValue.match(/\S+|\s+/g) || [];
+
+    tokens.forEach((token) => {
+      if (/^\s+$/.test(token)) {
+        fragment.appendChild(document.createTextNode(token));
+        return;
+      }
+
+      const word = document.createElement("span");
+      const inner = document.createElement("span");
+      word.className = "mask-word";
+      inner.className = "mask-word-inner";
+      inner.textContent = token;
+      word.appendChild(inner);
+      fragment.appendChild(word);
+    });
+
+    textNode.parentNode.replaceChild(fragment, textNode);
+  });
+}
+
+function setMaskLineDelays(heading) {
+  let previousTop = null;
+  let lineIndex = -1;
+
+  heading.querySelectorAll(".mask-word").forEach((word) => {
+    const top = Math.round(word.getBoundingClientRect().top);
+
+    if (previousTop === null || Math.abs(top - previousTop) > 2) {
+      lineIndex += 1;
+      previousTop = top;
+    }
+
+    word.firstElementChild.style.setProperty(
+      "--mask-line-delay",
+      `${lineIndex * 120}ms`,
+    );
+  });
+}
+
+if (maskHeadings.length) {
+  if (
+    prefersReducedMotion ||
+    !("IntersectionObserver" in window)
+  ) {
+    maskHeadings.forEach((heading) => heading.classList.add("mask-visible"));
+  } else {
+    maskHeadings.forEach(prepareMaskWords);
+
+    const maskObserver = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setMaskLineDelays(entry.target);
+            entry.target.classList.add("mask-visible");
+            maskObserver.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.15 },
+    );
+
+    maskHeadings.forEach((heading) => maskObserver.observe(heading));
+    document.documentElement.classList.add("mask-reveal-ready");
+  }
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* DETAIL PROGRAM PONPES ARRAUDHOH */
@@ -396,5 +480,179 @@ Mohon informasi lebih lanjut mengenai pendaftaran. Terima kasih.`;
     const linkWhatsApp = `https://wa.me/${nomorPanitia}?text=${encodeURIComponent(pesan)}`;
 
     window.open(linkWhatsApp, "_blank");
+  });
+}
+
+// FAQ INTERAKTIF
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach((item) => {
+    const question = item.querySelector(".faq-question");
+
+    question.addEventListener("click", () => {
+        const isActive = item.classList.contains("active");
+
+        // Tutup semua pertanyaan
+        faqItems.forEach((faq) => {
+            faq.classList.remove("active");
+        });
+
+        // Buka pertanyaan yang diklik
+        if (!isActive) {
+            item.classList.add("active");
+        }
+    });
+});
+
+// LIGHTBOX GALERI
+const galleryImages = document.querySelectorAll(
+    ".activity-card img"
+);
+
+const lightbox = document.getElementById("gallery-lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxClose = document.querySelector(".lightbox-close");
+
+galleryImages.forEach((img) => {
+    img.style.cursor = "pointer";
+
+    img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt || "Foto kegiatan Arraudhoh";
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+});
+
+function closeLightbox() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeLightbox();
+    }
+});
+
+// BACK TO TOP
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* =================================
+   SANTRIPAY - 3D TILT EFFECT
+================================= */
+
+const santriPhone = document.querySelector(".santripay-phone");
+
+if (santriPhone) {
+    const santriVisual = document.querySelector(".santripay-visual");
+
+    santriVisual.addEventListener("mousemove", (e) => {
+        if (window.innerWidth <= 900) return;
+
+        const rect = santriPhone.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateY = ((x - centerX) / centerX) * 10;
+        const rotateX = ((centerY - y) / centerY) * 10;
+
+        santriPhone.style.animation = "none";
+        santriPhone.style.transform =
+            `translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotate(3deg)`;
+    });
+
+    santriVisual.addEventListener("mouseleave", () => {
+        santriPhone.style.transform = "";
+        santriPhone.style.animation = "";
+    });
+}
+
+/* PREMIUM PAGE TRANSITION */
+if (!prefersReducedMotion) {
+  const pageCurtain = document.createElement("div");
+  pageCurtain.className = "page-transition-curtain";
+  pageCurtain.setAttribute("aria-hidden", "true");
+  document.body.appendChild(pageCurtain);
+
+  let pageIsExiting = false;
+
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+
+    const link = event.target.closest("a[href]");
+    if (
+      !link ||
+      link.hasAttribute("download") ||
+      link.target && link.target !== "_self" ||
+      link.relList.contains("external")
+    ) {
+      return;
+    }
+
+    const destination = new URL(link.href, window.location.href);
+    if (
+      destination.origin !== window.location.origin ||
+      destination.pathname === window.location.pathname &&
+        destination.search === window.location.search
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    if (pageIsExiting) return;
+
+    pageIsExiting = true;
+    document.documentElement.classList.add("page-transition-exiting");
+    window.setTimeout(() => window.location.assign(destination.href), 620);
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      pageIsExiting = false;
+      document.documentElement.classList.remove("page-transition-exiting");
+    }
+  });
+
+  document.documentElement.classList.add("page-transition-ready");
+  window.requestAnimationFrame(() => {
+    document.documentElement.classList.add("page-transition-entered");
   });
 }

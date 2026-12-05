@@ -176,16 +176,7 @@ nav > a:hover {
   color: var(--bright);
   position: relative;
 }
-.hero h1 em:after {
-  content: "";
-  position: absolute;
-  height: 6px;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  background: #f6a34a;
-  border-radius: 5px;
-}
+
 .hero-text > p,
 .profile-copy > p {
   font-size: 16px;
@@ -2016,4 +2007,1129 @@ nav > a:hover {
   .santri-photo {
     height: 230px;
   }
+}
+
+/* =====================================
+   RESPONSIVE KHUSUS TABLET
+===================================== */
+
+@media (min-width: 781px) and (max-width: 1024px) {
+
+    /* NAVBAR TABLET */
+    .navbar {
+        height: 76px;
+        padding: 0 4%;
+        gap: 15px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand .logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand b {
+        font-size: 14px;
+    }
+
+    .brand small {
+        font-size: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 15px 30px #063e3210;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav > a:not(.nav-cta) {
+        padding: 13px 0;
+    }
+
+    .nav-cta {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    /* HERO */
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+        gap: 40px;
+    }
+
+    .hero-text {
+        max-width: 760px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 5.5vw, 55px);
+        letter-spacing: -2px;
+    }
+
+    .hero-visual {
+        justify-self: center;
+        width: 85%;
+        max-width: 600px;
+    }
+
+    .slides {
+        height: 380px;
+    }
+
+    /* INFORMASI SINGKAT */
+    .quick-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 28px 5%;
+    }
+
+    .quick-info > div {
+        justify-content: flex-start;
+    }
+
+    /* SAMBUTAN MUDHIR */
+    .sambutan-mudhir {
+        padding: 75px 6%;
+    }
+
+    .sambutan-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 750px;
+    }
+
+    .mudhir-foto {
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+    }
+
+    /* PROFIL */
+    .profile {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .profile-image {
+        width: 85%;
+        max-width: 600px;
+        height: 400px;
+        margin: auto;
+    }
+
+    .profile-copy {
+        max-width: 750px;
+    }
+
+    /* PROGRAM */
+    .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    /* PENDAFTARAN */
+    .registration {
+        padding: 75px 6%;
+    }
+
+    .registration-wrapper {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 750px;
+    }
+
+    .registration-card {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* KONTAK */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        max-width: 750px;
+    }
+
+    /* FOOTER */
+    .footer-top {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* TABLET LANDSCAPE / LAYAR SEDANG */
+@media (min-width: 901px) and (max-width: 1024px) {
+
+    .hero {
+        grid-template-columns: 1fr 0.9fr;
+        padding-left: 5%;
+        padding-right: 5%;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .slides {
+        height: 300px;
+    }
+
+    .quick-info {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ================================
+   FAQ SECTION
+================================ */
+
+.faq-section {
+    background: #f7f9f5;
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: 45px auto 0;
+}
+
+.faq-item {
+    background: #fff;
+    border: 1px solid #e5ebe5;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.faq-item:hover {
+    border-color: #c5a45b;
+    box-shadow: 0 8px 25px rgba(20, 60, 45, .07);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px 24px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+    color: #173c31;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faq-question i {
+    color: #b89545;
+    transition: transform .3s ease;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+}
+
+.faq-answer p {
+    overflow: hidden;
+    padding: 0 24px;
+    margin: 0;
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.faq-item.active .faq-answer {
+    grid-template-rows: 1fr;
+}
+
+.faq-item.active .faq-answer p {
+    padding: 0 24px 22px;
+}
+
+@media (max-width: 600px) {
+    .faq-question {
+        padding: 19px;
+        font-size: 14px;
+    }
+
+    .faq-answer p {
+        font-size: 13px;
+    }
+
+    .faq-item.active .faq-answer p {
+        padding: 0 19px 19px;
+    }
+}
+
+/* LIGHTBOX GALERI */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 20, 15, .92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    transform: scale(.9);
+    transition: .3s ease;
+}
+
+.lightbox.active img {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #c5a45b;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* BACK TO TOP */
+
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #b89545;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    background: #173c31;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+    #backToTop {
+        right: 16px;
+        bottom: 18px;
+        width: 43px;
+        height: 43px;
+    }
+}
+
+/* TESTIMONI WALI SANTRI */
+
+.testimonial-section {
+    background: #fff;
+}
+
+.testimonial-container {
+    max-width: 850px;
+    margin: 45px auto 0;
+}
+
+.testimonial-card {
+    background: #f7f9f5;
+    border: 1px solid #e8ede6;
+    border-radius: 20px;
+    padding: 35px;
+    position: relative;
+}
+
+.testimonial-quote {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #173c31;
+    color: #d6b45e;
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.testimonial-placeholder {
+    color: #718078;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-top: 1px solid #e1e8df;
+    padding-top: 20px;
+}
+
+.testimonial-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #e9eddf;
+    color: #173c31;
+    display: grid;
+    place-items: center;
+}
+
+.testimonial-author b {
+    display: block;
+    color: #173c31;
+    font-size: 14px;
+}
+
+.testimonial-author small {
+    color: #87938a;
+    font-size: 12px;
+}
+
+.testimonial-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.testimonial-note i {
+    color: #b89545;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .testimonial-card {
+        padding: 24px;
+    }
+}
+
+/* FAQ & TESTIMONI BERDAMPINGAN */
+
+.faq-testimonial-section {
+    background: #f7f9f5;
+}
+
+.faq-testimonial-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 45px;
+    max-width: 1200px;
+    margin: auto;
+    align-items: start;
+}
+
+.faq-column,
+.testimonial-column {
+    min-width: 0;
+}
+
+.faq-testimonial-grid .section-title {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.faq-testimonial-grid .faq-container,
+.faq-testimonial-grid .testimonial-container {
+    margin: 0;
+    max-width: none;
+}
+
+.faq-testimonial-grid .faq-question {
+    padding: 18px;
+}
+
+.faq-testimonial-grid .testimonial-card {
+    padding: 28px;
+}
+
+@media (max-width: 850px) {
+    .faq-testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+}
+
+/* PERAPIAN FAQ & TESTIMONI */
+
+.faq-testimonial-grid .section-title h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.faq-testimonial-grid .section-title p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.faq-testimonial-grid {
+    gap: 55px;
+}
+
+.testimonial-column .testimonial-card {
+    margin-top: 25px;
+}
+
+/* =================================
+   SANTRIPAY DOWNLOAD SECTION
+================================= */
+
+.santripay-section {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 8%;
+    background: #103f32;
+    color: #fff;
+}
+
+.santripay-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.santripay-content {
+    position: relative;
+    z-index: 2;
+}
+
+.santripay-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #e0b84f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.santripay-content h2 {
+    max-width: 600px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.santripay-content h2 em {
+    display: block;
+    color: #e0b84f;
+    font-style: normal;
+}
+
+.santripay-content > p {
+    max-width: 520px;
+    color: #d0ded7;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.santripay-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.santripay-features div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 50px;
+    color: #e8eee9;
+    font-size: 12px;
+}
+
+.santripay-features i {
+    color: #e0b84f;
+}
+
+.santripay-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 25px;
+    border-radius: 50px;
+    background: #e0b84f;
+    color: #173c31;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.santripay-button:hover {
+    background: #f2ce72;
+    transform: translateY(-4px);
+    color: #173c31;
+}
+
+.santripay-note {
+    display: block;
+    margin-top: 15px;
+    color: #a9c1b5;
+    font-size: 11px;
+}
+
+/* VISUAL HP */
+
+.santripay-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 520px;
+}
+
+.santripay-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(224, 184, 79, .15);
+    border-radius: 50%;
+    filter: blur(45px);
+}
+
+.santripay-phone {
+    position: relative;
+    z-index: 1;
+    width: 265px;
+    min-height: 480px;
+    padding: 17px;
+    border: 7px solid #263c32;
+    border-radius: 38px;
+    background: #f7f9f5;
+    color: #173c31;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .3);
+    transform: rotate(3deg);
+}
+
+.santripay-phone-top {
+    width: 75px;
+    height: 17px;
+    background: #263c32;
+    border-radius: 0 0 15px 15px;
+    margin: -17px auto 20px;
+}
+
+.santripay-app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.santripay-app-header i {
+    font-size: 22px;
+    color: #a17d28;
+}
+
+.santripay-app-card {
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #145640, #0b382b);
+    color: white;
+}
+
+.santripay-app-card small {
+    color: #c5d9ce;
+    font-size: 10px;
+}
+
+.santripay-app-card h3 {
+    margin: 10px 0;
+    font-size: 25px;
+    color: #e8c15c;
+}
+
+.santripay-app-card span {
+    font-size: 9px;
+    color: #c5d9ce;
+}
+
+.santripay-app-menu {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.santripay-app-menu div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 9px;
+}
+
+.santripay-app-menu i {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #e8eee7;
+    color: #176044;
+    font-size: 15px;
+}
+
+.santripay-app-history > b {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.santripay-app-history > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.santripay-history-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #e8eee7;
+    color: #176044;
+    font-size: 12px;
+}
+
+.santripay-app-history > div > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.santripay-app-history b {
+    font-size: 9px;
+}
+
+.santripay-app-history small {
+    color: #84948a;
+    font-size: 8px;
+}
+
+.santripay-app-history strong {
+    font-size: 9px;
+    color: #176044;
+}
+
+.santripay-floating {
+    position: absolute;
+    z-index: 2;
+    right: -10px;
+    bottom: 65px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #fff;
+    color: #173c31;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+}
+
+.santripay-floating i {
+    color: #b18b32;
+    margin-right: 7px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .santripay-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .santripay-content {
+        text-align: center;
+    }
+
+    .santripay-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .santripay-features {
+        justify-content: center;
+    }
+
+    .santripay-visual {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 576px) {
+    .santripay-section {
+        padding: 80px 6%;
+    }
+
+    .santripay-content h2 {
+        font-size: 36px;
+    }
+
+    .santripay-content > p {
+        font-size: 13px;
+    }
+
+    .santripay-features {
+        gap: 8px;
+    }
+
+    .santripay-features div {
+        font-size: 10px;
+        padding: 9px 11px;
+    }
+
+    .santripay-phone {
+        width: 245px;
+    }
+
+    .santripay-floating {
+        right: -5px;
+        bottom: 45px;
+        font-size: 9px;
+    }
+}
+
+/* =================================
+   SANTRIPAY - PREMIUM ANIMATIONS
+================================= */
+
+/* 1. FLOATING PHONE */
+.santripay-phone {
+    animation: phoneFloat 5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes phoneFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(3deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(1deg);
+    }
+}
+
+/* 2. GOLD SHIMMER BUTTON */
+.santripay-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.santripay-button::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, .65),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: goldShimmer 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes goldShimmer {
+    0%, 55% {
+        left: -100%;
+    }
+    85%, 100% {
+        left: 150%;
+    }
+}
+
+/* 3. FLOATING BADGE */
+.santripay-floating {
+    animation: badgeFloat 4s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-12px) rotate(-2deg);
+    }
+}
+
+/* 4. GLOW PULSE */
+.santripay-glow {
+    animation: glowPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        transform: scale(.85);
+        opacity: .55;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* 5. FEATURE HOVER */
+.santripay-features div {
+    transition: .35s ease;
+}
+
+.santripay-features div:hover {
+    transform: translateY(-6px);
+    border-color: #e0b84f;
+    background: rgba(224, 184, 79, .1);
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .santripay-phone,
+    .santripay-floating,
+    .santripay-glow,
+    .santripay-button::before {
+        animation: none;
+    }
+
+    .santripay-features div,
+    .santripay-button {
+        transition: none;
+    }
+}
+
+/* =================================
+   TEXT MASKING HEADING REVEAL
+================================= */
+
+.mask-heading .mask-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+
+.mask-heading .mask-word-inner {
+    display: inline-block;
+    transition:
+        transform 950ms cubic-bezier(.16, 1, .3, 1),
+        opacity 550ms ease;
+    transition-delay: var(--mask-line-delay, 0ms);
+}
+
+.mask-reveal-ready .mask-heading:not(.mask-visible) .mask-word-inner {
+    transform: translate3d(0, 115%, 0);
+    opacity: 0;
+}
+
+.mask-reveal-ready .mask-heading.mask-visible .mask-word-inner {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mask-reveal-ready .mask-heading .mask-word-inner {
+        transform: none;
+        opacity: 1;
+        transition: none;
+    }
+}
+
+/* =================================
+   PREMIUM PAGE TRANSITION
+================================= */
+
+.page-transition-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 78% 24%, rgba(214, 167, 44, .1), transparent 28%),
+        #103f32;
+    transform: translate3d(0, -101%, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        transform 620ms cubic-bezier(.76, 0, .24, 1),
+        visibility 0s linear 620ms;
+    will-change: transform;
+}
+
+.page-transition-curtain::before {
+    content: "";
+    position: absolute;
+    width: min(58vw, 680px);
+    aspect-ratio: 1;
+    right: -14%;
+    top: 50%;
+    border: 1px solid rgba(214, 167, 44, .2);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.page-transition-curtain::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d6a72c 28%, #f0d47a 50%, #d6a72c 72%, transparent);
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 420ms cubic-bezier(.76, 0, .24, 1);
+}
+
+.page-transition-ready .page-transition-curtain {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        transform 620ms cubic-bezier(.76, 0, .24, 1),
+        visibility 0s;
+}
+
+.page-transition-ready.page-transition-entered .page-transition-curtain {
+    transform: translate3d(0, -101%, 0);
+    pointer-events: none;
+}
+
+.page-transition-ready.page-transition-entered .page-transition-curtain::after {
+    transform: scaleX(0);
+    transform-origin: right center;
+}
+
+.page-transition-ready.page-transition-exiting .page-transition-curtain {
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+}
+
+.page-transition-ready.page-transition-exiting .page-transition-curtain::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+.page-transition-ready:not(.page-transition-entered) main,
+.page-transition-ready:not(.page-transition-entered) .footer {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+}
+
+.page-transition-ready.page-transition-entered main,
+.page-transition-ready.page-transition-entered .footer {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 460ms ease 90ms,
+        transform 560ms cubic-bezier(.16, 1, .3, 1) 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-transition-curtain,
+    .page-transition-curtain::after,
+    .page-transition-ready:not(.page-transition-entered) main,
+    .page-transition-ready:not(.page-transition-entered) .footer,
+    .page-transition-ready.page-transition-entered main,
+    .page-transition-ready.page-transition-entered .footer {
+        transition: none;
+    }
 }
